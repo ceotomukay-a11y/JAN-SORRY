@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I LOVE YOU বউ জান ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080711;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+.page{
+ display:none;min-height:100vh;width:100%;
+ padding:35px 16px;flex-direction:column;
+ align-items:center;justify-content:center;gap:22px;
+ overflow:hidden;
+}
+.page.active{display:flex}
+.brand,.neon{
+ color:white;font-weight:bold;
+ text-shadow:0 0 8px #42e8ff,0 0 20px #ff4fd8,0 0 35px #ff4fd8;
+ overflow-wrap:anywhere;max-width:100%;
+}
+.brand{font-size:clamp(30px,9vw,58px);line-height:1.4}
+.neon{font-size:clamp(27px,7vw,43px)}
+.panel{
+ width:100%;max-width:600px;padding:22px 14px;
+ border:2px solid #ff4fd8;border-radius:24px;
+ background:#180e28;
+ box-shadow:0 0 20px #ff4fd877;
+}
+p{font-size:19px;line-height:1.8}
+button,.upload{
+ padding:15px 18px;border-radius:16px;
+ border:2px solid #42e8ff;color:white;
+ background:#211638;font-size:17px;font-weight:bold;
+ box-shadow:0 0 15px #42e8ff88;
+ cursor:pointer;
+}
+button:active{transform:scale(.96)}
+.buttons{display:flex;flex-direction:column;align-items:center;gap:18px}
+.next{
+ width:100%;max-width:430px;
+ background:linear-gradient(90deg,#b42db3,#245bc4);
+}
+.hidden{display:none!important}
+.face{font-size:150px}
+.preview{max-width:100%;max-height:300px;border-radius:18px}
+input[type=file]{display:none}
+.money{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.money label{
+ padding:13px;border:1px solid #ffd66b;
+ border-radius:12px;background:#24152d;
+}
+.fingerprint{
+ width:150px;height:150px;border-radius:50%;
+ font-size:75px;display:grid;place-items:center;
+ animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+ 50%{box-shadow:0 0 40px #ff4fd8,0 0 55px #42e8ff}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+<h1 class="brand">I LOVE YOU বউ জান ❤️</h1>
+<p>ভিতরে ঢুকতে যেকোনো একটি বেছে নিন 💗</p>
+<div class="panel">
+<div class="buttons">
+<button onclick="love()">I Love You 💖</button>
+<button onclick="love()">I Love You ❤️</button>
+</div>
+<p id="reply" class="hidden">বাহ! সঠিক উত্তর দিয়েছেন! 😁</p>
+</div>
+<button class="next" onclick="go(2)">রিপ্লাইয়ের জন্য আরো ভিতরে যান ➜</button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+<h1 class="brand">Sorry ❤️</h1>
+<div class="panel">
+<p>আমার বস আপনাকে কষ্ট দিয়েছে। এজন্য আমার বস বলেছে I am Sorry 🥺</p>
+<h1 class="neon">Sorry চান পাখি</h1>
+<h2 class="neon">জোহানা চৌধুরী<br>My Bow ❤️</h2>
+</div>
+<button class="next" onclick="go(3)">রিপ্লাইয়ের জন্য আরো ভিতরে যান ➜</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+<h1 class="neon">একটা গোপন খবর! 🤫</h1>
+<div class="panel">
+<p>বস বলল, বস আমায় বলল, আমি শুনলাম। আপনি নাকি একবারে বসরে চারটা করে থাপ্পড় দেন! 😂</p>
+<p>বস বলেছে, থাপ্পড় মারতে মন চাইলে আরেকটু ভিতরে এগিয়ে যান।</p>
+</div>
+<button class="next" onclick="go(4)">বসকে থাপ্পড় মারতে ভিতরে যান 👋</button>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+<h1 class="neon">Sorry Bow Jaan!</h1>
+<p>আমার বস রেডি। আপনি এখন থাপ্পড় মারতে পারেন! 🤣</p>
+<div class="face" id="face">😳</div>
+<img id="slapPreview" class="preview hidden">
+<label class="upload" for="slapUpload">ছবি নির্বাচন করুন</label>
+<input type="file" id="slapUpload" accept="image/*"
+onchange="showImage(event,'slapPreview','face')">
+<button class="next" onclick="go(5)">ক্লিক করুন এবং এগিয়ে যান ➜</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+<h1 class="neon">Sorry Bow Jaan</h1>
+<h1 class="neon">I Love You ❤️</h1>
+<p>এখানে ফিঙ্গারপ্রিন্ট দিন</p>
+<button class="fingerprint" onclick="finger()">☝️</button>
+<p id="fingerText">আঙুল দিয়ে চাপ দিন 😄</p>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="p6">
+<h1 class="neon">একটা সুখবর! 😁</h1>
+<div class="panel">
+<p>ভয় পাবেন না! আপনার আর বসের জন্য বাসরেরও ব্যবস্থা করা আছে। বাসর করার জন্য আমাকে পাঁচ টাকা দিয়ে এগিয়ে যান! 😂</p>
+<p>কত টাকা দেবেন?</p>
+<div class="money">
+<label><input type="radio" name="money" value="৫"> ৫ টাকা</label>
+<label><input type="radio" name="money" value="১০"> ১০ টাকা</label>
+<label><input type="radio" name="money" value="১৫"> ১৫ টাকা</label>
+<label><input type="radio" name="money" value="২০"> ২০ টাকা</label>
+</div>
+</div>
+<p>এটি শুধু মজার অপশন। কোনো টাকা নেওয়া হবে না।</p>
+<button class="next" onclick="lastPage()">এগিয়ে যান ➜</button>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page" id="p7">
+<h1 class="neon" id="lastHeading"></h1>
+<div class="panel">
+<p id="lastText"></p>
+<img id="lastPreview" class="preview hidden">
+<label class="upload" for="lastUpload">শেষ পেজের ছবি আপলোড করুন</label>
+<input type="file" id="lastUpload" accept="image/*"
+onchange="showImage(event,'lastPreview',null)">
+</div>
+<button class="next" onclick="go(1)">আবার শুরু করুন ↻</button>
+</section>
+
+<script>
+/* PAGE NAVIGATION */
+function go(n){
+ const pages=document.querySelectorAll('.page');
+
+ pages.forEach(page=>{
+  page.classList.remove('active');
+ });
+
+ const target=document.getElementById('p'+n);
+
+ if(target){
+  target.classList.add('active');
+  window.scrollTo(0,0);
+ }
+}
+
+/* LOVE BUTTON */
+function love(){
+ document.getElementById('reply').classList.remove('hidden');
+}
+
+/* FINGERPRINT */
+function finger(){
+ document.getElementById('fingerText').textContent=
+ 'ফিঙ্গারপ্রিন্ট মিলেছে! কাবিননামা প্রস্তুত! 😂';
+
+ setTimeout(function(){
+  go(6);
+ },900);
+}
+
+/* MONEY SELECTION */
+function lastPage(){
+ const selected=document.querySelector(
+ 'input[name="money"]:checked'
+ );
+
+ if(!selected){
+  alert('আগে টাকার অপশন বেছে নিন 😊');
+  return;
+ }
+
+ go(7);
+}
+
+/* IMAGE UPLOAD */
+function showImage(event,id,placeholder){
+ const file=event.target.files[0];
+
+ if(!file)return;
+
+ if(!file.type.startsWith('image/')){
+  alert('দয়া করে ছবি নির্বাচন করুন');
+  return;
+ }
+
+ const img=document.getElementById(id);
+ img.src=URL.createObjectURL(file);
+ img.classList.remove('hidden');
+
+ if(placeholder){
+  document.getElementById(placeholder)
+  .classList.add('hidden');
+ }
+}
+
+/* ===== LAST PAGE CUSTOMIZATION ===== */
+
+const LAST_HEADING="তোমার জন্য ছোট্ট একটা সারপ্রাইজ ❤️";
+
+const LAST_TEXT="এখানে তোমার মনের কথা লিখবে। ❤️";
+
+document.getElementById('lastHeading').textContent=LAST_HEADING;
+document.getElementById('জান নিশি রাতে বাসর করমু এখন সবাই দেখবে আর পরের টায় মেজিক আছে ওয়েট).textContent=LAST_TEXT;
+
+</script>
+</body>
+  </html>
